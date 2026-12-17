@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0714">
+<title>Elemental Survivor — Arcane Wizard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🧙</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="xpwrap"><div id="xpbar"></div><div id="xptext">LV 1</div></div>
+    <div id="toprow">
+      <div id="hpwrap">
+        <div id="hpbar"></div>
+        <div id="hptext">100 / 100</div>
+      </div>
+      <div id="stats">
+        <div class="stat"><span>WAVE</span><b id="wave">1</b></div>
+        <div class="stat"><span>TIME</span><b id="time">00:00</b></div>
+        <div class="stat"><span>KILLS</span><b id="kills">0</b></div>
+      </div>
+      <div id="buttons">
+        <button id="muteBtn" class="iconbtn" aria-label="Mute">🔊</button>
+        <button id="pauseBtn" class="iconbtn" aria-label="Pause">⏸</button>
+      </div>
+    </div>
+    <div id="spells"></div>
+  </div>
+
+  <button id="dashBtn" class="hidden" aria-label="Arcane Dash">
+    <span id="dashIcon">✦</span><span id="dashLabel">DASH</span>
+    <div id="dashCd"></div>
+  </button>
+
+  <!-- Title -->
+  <div id="title" class="screen">
+    <div class="panel">
+      <div class="rune">✦ &nbsp;A R C A N E&nbsp; ✦</div>
+      <h1><span class="fire">Elemental</span> <span class="arcane">Survivor</span></h1>
+      <p class="sub">An endless arcane survival</p>
+      <button id="playBtn" class="bigbtn">▶ PLAY</button>
+      <div class="best" id="bestLine">Best Wave: 0 · Best Kills: 0</div>
+      <div class="hints">
+        <div><b>Desktop:</b> <kbd>WASD</kbd> / <kbd>Arrows</kbd> move · <kbd>Space</kbd> Dash · <kbd>P</kbd>/<kbd>Esc</kbd> Pause</div>
+        <div><b>Mobile:</b> drag anywhere to move · tap <b>DASH</b></div>
+        <div>Spells cast automatically. Level up and pick 1 of 3 skills.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level up -->
+  <div id="levelup" class="screen hidden">
+    <div class="panel wide">
+      <h2 id="luTitle">LEVEL UP!</h2>
+      <p class="sub">Choose a skill</p>
+      <div id="cards"></div>
+      <p class="lukeys">Click, tap or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <div id="ownedList" class="owned"></div>
+      <button id="resumeBtn" class="bigbtn">RESUME</button>
+      <button id="quitBtn" class="smallbtn">Quit to Title</button>
+    </div>
+  </div>
+
+  <!-- Game over -->
+  <div id="gameover" class="screen hidden">
+    <div class="panel">
+      <h2 class="dead">YOU FELL</h2>
+      <div class="goStats" id="goStats"></div>
+      <button id="againBtn" class="bigbtn">↻ PLAY AGAIN</button>
+      <button id="menuBtn" class="smallbtn">Title</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
