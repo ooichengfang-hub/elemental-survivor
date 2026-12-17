@@ -56,6 +56,14 @@ You start with **Fireball**. Unlock the other spells from level-up cards. Spells
 - HUD showing HP, XP and level, wave, timer, kills, and your spells and passives with level badges
 - Your best wave and best kills are saved in the browser
 
+## Immersion (v2: dark sanctuary update)
+
+- **Sound engine built in the browser (no audio files):** a master compressor, a generated dark cavern reverb, and stereo panning based on where each sound happens. Pitch and filter vary slightly on every play, and the number of overlapping sounds is capped.
+- **Layered spell sounds** for every spell: flame whoosh plus deep blast, meteor whistle plus ground slam, ice chimes and glass shatter, electric snaps, rolling thunder, wind vortex.
+- **Combat sounds:** hits and kills sound different by monster material (flesh, bone, stone). Crits have a metallic ring. Gems clink in a rising chain when you collect them fast. Level-up plays a cathedral bell and brass. The boss arrives with a war horn and gong. You hear a heartbeat when HP is low.
+- **Ambience:** a low drone, hollow dungeon wind and a dark minor pad. On boss waves it switches to a tense drum rhythm. Toggle with the ♫ button or `N`. Mute everything with 🔊 or `M`.
+- **Visuals:** basalt flagstones, etched rune circles, flickering iron braziers, drifting embers, ash and mist. Spells, braziers and the staff light up the dark floor. Scorch, frost and ichor marks stay on the floor and fade. A pillar of light appears on level-up. The boss bursts through cracks in the ground and has a boss health bar at the top. The HUD uses a crimson health orb and gold-and-obsidian styling.
+
 ## Files
 
 - `index.html`: page and UI screens
