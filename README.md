@@ -64,8 +64,29 @@ You start with **Fireball**. Unlock the other spells from level-up cards. Spells
 - **Ambience:** a low drone, hollow dungeon wind and a dark minor pad. On boss waves it switches to a tense drum rhythm. Toggle with the ♫ button or `N`. Mute everything with 🔊 or `M`.
 - **Visuals:** basalt flagstones, etched rune circles, flickering iron braziers, drifting embers, ash and mist. Spells, braziers and the staff light up the dark floor. Scorch, frost and ichor marks stay on the floor and fade. A pillar of light appears on level-up. The boss bursts through cracks in the ground and has a boss health bar at the top. The HUD uses a crimson health orb and gold-and-obsidian styling.
 
+## Online Co-op (2–4 players)
+
+Play the same run with up to 3 friends, on desktop or phone. No accounts and no installs.
+
+1. **Host:** on the title screen tap **ONLINE CO-OP**, enter a name if you like (optional), then tap **HOST ROOM**.
+2. **Room Code:** you get a 4-character code, for example `B7WR`. Codes never use 0/O/1/I, so they are easy to read out loud.
+3. **Share Link:** tap **Copy Invite Link** or **Share** to send `https://ooichengfang-hub.github.io/elemental-survivor/?room=CODE`. A friend who opens the link lands on Join with the code already filled in and only needs to tap **JOIN ROOM**. They can also type the code themselves.
+4. The lobby shows each wizard with their colour: **Crimson**, **Sapphire**, **Emerald** and **Amethyst**. The host taps **START EXPEDITION**, which works with 1–4 players.
+
+**How co-op plays**
+- Each wizard has their own camera and spells. XP is shared by the team. Each extra wizard adds 45% more monster spawns and gives bosses 35% more HP.
+- **Level-ups don't pause the game.** Every player gets their own 3 cards and a golden shield for up to 10 seconds while they choose. Pick by click, tap, or 1/2/3.
+- **Revive:** a wizard at 0 HP is **Downed** and kneels inside a pulsing golden ring. A living teammate who stands in the ring for **3 seconds** brings them back at 50% HP. The run ends only when **every** wizard is downed.
+- The party strip shows everyone's HP and Downed/Reviving status. Edge arrows point to teammates who are off-screen, and they flash red/gold when that teammate needs a revive.
+- If a guest leaves, the run goes on. If the host leaves, guests get a "Host disconnected" notice.
+
+**Tech:** peer-to-peer WebRTC through [PeerJS](https://peerjs.com). The library is bundled in `vendor/peerjs.min.js`. Rooms are found through the free PeerJS cloud signalling server, with Google and Cloudflare STUN for NAT traversal. The host's browser runs the real simulation and streams snapshots about 20 times a second. Guests send their input about 30 times a second and smooth or predict their own wizard locally. There is no TURN relay, so a few very strict networks (some corporate or carrier-grade NATs) may fail to connect. Switching to another Wi-Fi or a mobile hotspot usually fixes this.
+
+![Co-op gameplay](screenshots/coop-gameplay.png)
+
 ## Files
 
 - `index.html`: page and UI screens
 - `style.css`: styling, responsive for desktop and mobile
 - `game.js`: game logic, rendering and audio
+- `vendor/peerjs.min.js`: PeerJS 1.5.5 (MIT), the WebRTC data-channel library used for online co-op

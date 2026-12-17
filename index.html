@@ -30,6 +30,7 @@
     </div>
     <div id="orb"><div id="hpbar"></div><div class="orbShine"></div><div id="hptext">100</div></div>
     <div id="spells"></div>
+    <div id="party" class="hidden"></div>
   </div>
 
   <button id="dashBtn" class="hidden" aria-label="Arcane Dash">
@@ -44,14 +45,41 @@
       <h1><span class="fire">Elemental</span><br><span class="gold">Survivor</span></h1>
       <div class="divider"><i></i>◆<i></i></div>
       <p class="sub">The horde is endless. Your magic must be too.</p>
-      <button id="playBtn" class="bigbtn">ENTER THE SANCTUARY</button>
+      <button id="playBtn" class="bigbtn">SOLO PLAY</button>
+      <button id="coopBtn" class="bigbtn coopbtn">ONLINE CO-OP <small>2–4 wizards</small></button>
       <div class="best" id="bestLine">Best Wave: 0 · Best Kills: 0</div>
       <div class="hints">
         <div><b>Desktop:</b> <kbd>WASD</kbd> / <kbd>Arrows</kbd> move · <kbd>Space</kbd> Dash · <kbd>P</kbd>/<kbd>Esc</kbd> Pause · <kbd>M</kbd> Mute · <kbd>N</kbd> Music</div>
         <div><b>Mobile:</b> drag anywhere to move · tap <b>DASH</b></div>
+        <div><b>Co-op:</b> host a room, share the code or link, revive fallen allies by standing in their golden ring.</div>
         <div>Spells cast on their own. Each level, choose 1 of 3 powers.</div>
         <div class="phones">🎧 Best with headphones</div>
       </div>
+    </div>
+  </div>
+
+  <!-- Online co-op -->
+  <div id="coop" class="screen hidden">
+    <div class="panel coopPanel">
+      <h2>ONLINE CO-OP</h2>
+      <div class="divider"><i></i>◆<i></i></div>
+      <div id="coopMenu">
+        <label class="fld"><span>Wizard name (optional)</span><input id="coopName" maxlength="12" placeholder="Wizard" autocomplete="off" spellcheck="false"></label>
+        <button id="hostBtn" class="bigbtn">HOST ROOM</button>
+        <div class="orline"><i></i>or join a friend<i></i></div>
+        <div class="joinrow"><input id="codeInput" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="joinBtn" class="midbtn">JOIN ROOM</button></div>
+      </div>
+      <div id="coopLobby" class="hidden">
+        <div class="roomlabel">ROOM CODE</div>
+        <div id="roomCode" class="roomcode">----</div>
+        <div class="sharerow"><button id="copyBtn" class="midbtn">📋 Copy Invite Link</button><button id="shareBtn" class="midbtn">📤 Share</button></div>
+        <div id="inviteLink" class="invite"></div>
+        <div id="lobbyList" class="lobbylist"></div>
+        <button id="startBtn" class="bigbtn">START EXPEDITION</button>
+        <div id="waitHost" class="sub hidden">Waiting for the host to start the expedition…</div>
+      </div>
+      <div id="coopStatus" class="status"></div>
+      <button id="coopBack" class="smallbtn">Back</button>
     </div>
   </div>
 
@@ -60,7 +88,7 @@
     <div class="panel wide">
       <h2 id="luTitle">LEVEL UP!</h2>
       <div class="divider"><i></i>◆<i></i></div>
-      <p class="sub">Choose your power</p>
+      <p class="sub" id="luSub">Choose your power</p>
       <div id="cards"></div>
       <p class="lukeys">Click, tap or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
     </div>
@@ -69,7 +97,8 @@
   <!-- Pause -->
   <div id="pause" class="screen hidden">
     <div class="panel">
-      <h2>PAUSED</h2>
+      <h2 id="pauseTitle">PAUSED</h2>
+      <p id="pauseNote" class="sub hidden">The expedition continues while this menu is open.</p>
       <div class="divider"><i></i>◆<i></i></div>
       <div id="ownedList" class="owned"></div>
       <button id="resumeBtn" class="bigbtn">RESUME</button>
@@ -80,14 +109,16 @@
   <!-- Game over -->
   <div id="gameover" class="screen hidden">
     <div class="panel">
-      <h2 class="dead">YOU HAVE FALLEN</h2>
+      <h2 class="dead" id="goTitle">YOU HAVE FALLEN</h2>
       <div class="divider"><i></i>◆<i></i></div>
       <div class="goStats" id="goStats"></div>
+      <div class="goParty hidden" id="goParty"></div>
       <button id="againBtn" class="bigbtn">RISE AGAIN</button>
       <button id="menuBtn" class="smallbtn">Title</button>
     </div>
   </div>
 </div>
+<script src="vendor/peerjs.min.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
